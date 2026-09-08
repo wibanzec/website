@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RhinForce — Personalgestellung Bahnprojekt Karlsruhe–Basel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#182430;
+    --ink-soft:#2A3B4A;
+    --concrete:#EEEAE1;
+    --concrete-dim:#E2DCCE;
+    --steel:#5B6B78;
+    --signal:#C1381F;
+    --signal-dark:#9C2C17;
+    --rail-yellow:#D9A441;
+    --white:#FFFFFF;
+    --display:'Oswald', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    background:var(--concrete);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--signal);color:var(--white);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{outline:3px solid var(--rail-yellow);outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(24,36,48,0.96);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(217,164,65,0.25);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .logo{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:0.02em;
+    color:var(--white);
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo .dot{width:9px;height:9px;background:var(--signal);border-radius:1px;transform:rotate(45deg);}
+  .navlinks{display:flex;gap:34px;align-items:center;}
+  .navlinks a{
+    color:var(--concrete-dim);
+    font-size:14px;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    font-weight:500;
+    transition:color .2s;
+  }
+  .navlinks a:hover{color:var(--rail-yellow);}
+  .langswitch{display:flex;gap:2px;background:rgba(255,255,255,0.08);border-radius:5px;padding:3px;}
+  .langswitch button{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.05em;
+    background:transparent;border:none;color:var(--concrete-dim);
+    padding:6px 10px;border-radius:3px;cursor:pointer;
+    transition:background .2s,color .2s;
+  }
+  .langswitch button.active{background:var(--signal);color:var(--white);}
+  .navtoggle{display:none;background:none;border:none;color:var(--white);font-size:24px;cursor:pointer;}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .navtoggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--white);
+    padding:96px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 64px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--rail-yellow);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--rail-yellow);}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(34px, 5.4vw, 62px);
+    line-height:1.06;
+    letter-spacing:-0.01em;
+    max-width:820px;
+  }
+  .hero h1 em{font-style:normal;color:var(--rail-yellow);}
+  .hero p.lead{
+    margin-top:24px;
+    font-size:18px;
+    color:#C9D2D8;
+    max-width:560px;
+  }
+  .hero-cta{
+    margin-top:36px;
+    display:flex;gap:16px;flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--body);font-weight:600;font-size:15px;
+    padding:15px 26px;border-radius:2px;
+    cursor:pointer;border:none;
+    transition:transform .15s ease, background .2s;
+  }
+  .btn-primary{background:var(--signal);color:var(--white);}
+  .btn-primary:hover{background:var(--signal-dark);transform:translateY(-1px);}
+  .btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.3);}
+  .btn-ghost:hover{border-color:var(--rail-yellow);color:var(--rail-yellow);}
+
+  /* rail signature diagram */
+  .corridor-strip{
+    margin-top:64px;
+    position:relative;
+    padding:34px 0 46px;
+    border-top:1px solid rgba(255,255,255,0.12);
+  }
+  .corridor-svg{width:100%;height:auto;}
+  .corridor-caption{
+    display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:12px;color:var(--steel);
+    margin-top:10px;color:#93A2AC;
+  }
+
+  .stat-row{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid rgba(255,255,255,0.12);
+  }
+  .stat{
+    padding:26px 0;
+    border-right:1px solid rgba(255,255,255,0.12);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .val{font-family:var(--display);font-size:34px;color:var(--white);font-weight:600;}
+  .stat .lab{font-family:var(--mono);font-size:12px;letter-spacing:0.05em;color:#93A2AC;margin-top:4px;text-transform:uppercase;}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-eyebrow{
+    font-family:var(--mono);font-size:13px;color:var(--signal);
+    letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-eyebrow::before{content:"";width:26px;height:2px;background:var(--signal);}
+  .section-head h2{
+    font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,40px);
+    letter-spacing:-0.005em;
+  }
+  .section-head p{margin-top:16px;color:var(--steel);font-size:16.5px;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:1px;
+    background:#CFC8B7;
+    border:1px solid #CFC8B7;
+  }
+  .service-card{
+    background:var(--concrete);
+    padding:30px 22px 26px;
+    min-height:230px;
+    display:flex;flex-direction:column;
+    transition:background .2s;
+  }
+  .service-card:hover{background:var(--white);}
+  .service-num{font-family:var(--mono);font-size:12px;color:var(--signal);margin-bottom:18px;}
+  .service-card h3{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:10px;line-height:1.25;}
+  .service-card p{font-size:13.5px;color:var(--steel);flex-grow:1;}
+  .service-tag{
+    margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--signal-dark);
+    background:rgba(193,56,31,0.09);display:inline-block;padding:4px 8px;border-radius:2px;
+  }
+
+  @media (max-width:960px){
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    .services-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- ADVANTAGES ---------- */
+  .adv-section{background:var(--ink);color:var(--white);}
+  .adv-section .section-head p{color:#B7C1C8;}
+  .adv-section .section-eyebrow{color:var(--rail-yellow);}
+  .adv-section .section-eyebrow::before{background:var(--rail-yellow);}
+  .adv-list{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;}
+  .adv-item{
+    background:var(--ink-soft);
+    padding:28px 30px;
+    display:flex;gap:18px;align-items:flex-start;
+  }
+  .adv-icon{
+    flex-shrink:0;width:38px;height:38px;
+    border:1px solid var(--rail-yellow);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--rail-yellow);font-family:var(--mono);font-size:14px;
+    transform:rotate(45deg);
+  }
+  .adv-icon span{transform:rotate(-45deg);}
+  .adv-item h3{font-family:var(--display);font-size:17px;font-weight:500;margin-bottom:6px;}
+  .adv-item p{font-size:14px;color:#AEB9C0;}
+  @media (max-width:760px){.adv-list{grid-template-columns:1fr;}}
+
+  /* ---------- PROJECT / CORRIDOR TABLE ---------- */
+  .corridor-table{width:100%;border-collapse:collapse;margin-top:8px;}
+  .corridor-table th{
+    font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;
+    color:var(--steel);text-align:left;padding:10px 14px;border-bottom:2px solid var(--ink);
+  }
+  .corridor-table td{
+    padding:16px 14px;border-bottom:1px solid #D9D2C2;font-size:14.5px;vertical-align:top;
+  }
+  .corridor-table tr:hover td{background:rgba(255,255,255,0.5);}
+  .pfa-code{font-family:var(--mono);font-weight:500;color:var(--signal-dark);}
+  .hq-note{
+    margin-top:20px;padding:16px 20px;background:var(--white);border-left:3px solid var(--rail-yellow);
+    font-size:14px;color:var(--ink-soft);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-section{background:var(--concrete-dim);}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;}
+  .contact-block h2{font-family:var(--display);font-size:clamp(26px,3vw,36px);font-weight:600;margin-bottom:18px;}
+  .contact-block p{color:var(--steel);font-size:16px;max-width:480px;margin-bottom:28px;}
+  .contact-facts{display:flex;flex-direction:column;gap:16px;}
+  .fact{display:flex;gap:14px;font-size:14.5px;}
+  .fact .k{font-family:var(--mono);color:var(--signal-dark);min-width:110px;text-transform:uppercase;font-size:12px;padding-top:2px;}
+  .contact-card{
+    background:var(--ink);color:var(--white);padding:36px;
+  }
+  .contact-card h3{font-family:var(--display);font-size:20px;margin-bottom:14px;}
+  .contact-card p{color:#B7C1C8;font-size:14px;margin-bottom:22px;}
+  .contact-card .btn-primary{width:100%;justify-content:center;}
+
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+
+  footer{
+    background:var(--ink);color:#7C8892;
+    padding:34px 0;font-size:13px;
+    border-top:1px solid rgba(255,255,255,0.08);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+  footer .logo{font-size:16px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="dot"></span> RHINFORCE</div>
+    <nav class="navlinks">
+      <a href="#leistungen" data-i18n="nav_services">Leistungen</a>
+      <a href="#vorteile" data-i18n="nav_advantages">Vorteile</a>
+      <a href="#projekt" data-i18n="nav_project">Bahnprojekt</a>
+      <a href="#kontakt" data-i18n="nav_contact">Kontakt</a>
+    </nav>
+    <div class="langswitch">
+      <button data-lang="de" class="active">DE</button>
+      <button data-lang="fr">FR</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="hero_eyebrow">Personalgestellung im Dreiländereck</div>
+    <h1 data-i18n="hero_title">Vor Ort. Zweisprachig. <em>Einsatzbereit in 48&nbsp;Stunden.</em></h1>
+    <p class="lead" data-i18n="hero_lead">RhinForce stellt Bau- und Infrastrukturunternehmen entlang der Rheintalbahn qualifiziertes, zweisprachiges Personal zur Verfügung — von der Baustellenbewachung bis zur Verwaltungsunterstützung.</p>
+    <div class="hero-cta">
+      <a href="#kontakt" class="btn btn-primary" data-i18n="hero_cta_primary">Personal anfragen</a>
+      <a href="#leistungen" class="btn btn-ghost" data-i18n="hero_cta_secondary">Leistungen ansehen</a>
+    </div>
+
+    <div class="corridor-strip">
+      <svg class="corridor-svg" viewBox="0 0 1120 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Streckenverlauf Karlsruhe bis Basel">
+        <line x1="10" y1="45" x2="1110" y2="45" stroke="#3A4C5A" stroke-width="2"/>
+        <line x1="10" y1="45" x2="1110" y2="45" stroke="#D9A441" stroke-width="2" stroke-dasharray="1400" stroke-dashoffset="1400">
+          <animate attributeName="stroke-dashoffset" from="1400" to="0" dur="2.4s" fill="freeze" begin="0.2s"/>
+        </line>
+        <!-- Karlsruhe -->
+        <circle cx="30" cy="45" r="5" fill="#EEEAE1"/>
+        <text x="30" y="72" font-family="IBM Plex Mono" font-size="11" fill="#93A2AC" text-anchor="middle">KARLSRUHE</text>
+        <!-- PfA points -->
+        <circle cx="260" cy="45" r="4" fill="#C1381F"/>
+        <text x="260" y="30" font-family="IBM Plex Mono" font-size="10" fill="#D9A441" text-anchor="middle">PfA 1.1/1.2</text>
+        <circle cx="470" cy="45" r="4" fill="#C1381F"/>
+        <text x="470" y="30" font-family="IBM Plex Mono" font-size="10" fill="#D9A441" text-anchor="middle">PfA 7</text>
+        <circle cx="640" cy="45" r="4" fill="#C1381F"/>
+        <text x="640" y="30" font-family="IBM Plex Mono" font-size="10" fill="#D9A441" text-anchor="middle">PfA 8</text>
+        <circle cx="820" cy="45" r="4" fill="#C1381F"/>
+        <text x="820" y="30" font-family="IBM Plex Mono" font-size="10" fill="#D9A441" text-anchor="middle">PfA 9</text>
+        <!-- HQ marker -->
+        <circle cx="900" cy="45" r="7" fill="none" stroke="#EEEAE1" stroke-width="1.5"/>
+        <circle cx="900" cy="45" r="2.5" fill="#EEEAE1"/>
+        <text x="900" y="72" font-family="IBM Plex Mono" font-size="10.5" fill="#EEEAE1" text-anchor="middle" font-weight="500">RHINFORCE HQ</text>
+        <!-- Basel -->
+        <circle cx="1090" cy="45" r="5" fill="#EEEAE1"/>
+        <text x="1090" y="72" font-family="IBM Plex Mono" font-size="11" fill="#93A2AC" text-anchor="middle">BASEL</text>
+      </svg>
+      <div class="corridor-caption">
+        <span data-i18n="corridor_left">Bahnprojekt Karlsruhe–Basel · DB InfraGO AG</span>
+        <span data-i18n="corridor_right">≈200 km · aktiv bis 2041</span>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="val">≈200</div><div class="lab" data-i18n="stat1">km Streckenausbau</div></div>
+      <div class="stat"><div class="val">2041</div><div class="lab" data-i18n="stat2">Projektlaufzeit bis</div></div>
+      <div class="stat"><div class="val">48h</div><div class="lab" data-i18n="stat3">Reaktionszeit</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow" data-i18n="serv_eyebrow">Leistungen</div>
+      <h2 data-i18n="serv_title">Fünf Profile, ein Ansprechpartner</h2>
+      <p data-i18n="serv_sub">Wir übernehmen Rekrutierung, Prüfung und administrative Verwaltung — Sie erhalten einsatzbereites Personal für Ihre Baustelle.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3 data-i18n="s1_title">Sicherheitsdienst</h3>
+        <p data-i18n="s1_text">Baustellenbewachung rund um die Uhr, auch Nacht- und Wochenendschichten.</p>
+        <span class="service-tag">§34a GewO</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3 data-i18n="s2_title">Reinigung</h3>
+        <p data-i18n="s2_text">Baustellenbüros, Mannschaftsunterkünfte und Arbeitsbereiche.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3 data-i18n="s3_title">Verwaltungskräfte</h3>
+        <p data-i18n="s3_text">Zweisprachige Unterstützung (DE/FR) für Ihre Bauleitungsteams.</p>
+        <span class="service-tag">DE / FR</span>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3 data-i18n="s4_title">Fahrer</h3>
+        <p data-i18n="s4_text">Für Baustellen- und Materiallogistik, Führerschein B, C oder CE.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3 data-i18n="s5_title">Hilfsarbeiter</h3>
+        <p data-i18n="s5_text">Unterstützende Tätigkeiten auf dem Bauhof und der Baustelle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vorteile" class="adv-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow" data-i18n="adv_eyebrow">Vorteile</div>
+      <h2 data-i18n="adv_title">Warum RhinForce</h2>
+      <p data-i18n="adv_sub">Wir kennen beide Seiten der Grenze — sprachlich, rechtlich und geografisch.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="adv-list">
+      <div class="adv-item">
+        <div class="adv-icon"><span>01</span></div>
+        <div><h3 data-i18n="a1_title">10 Minuten von der Grenze</h3>
+        <p data-i18n="a1_text">Sitz im Dreiländereck — nah an Ihren Baustellen, keine Entfernung als Ausrede.</p></div>
+      </div>
+      <div class="adv-item">
+        <div class="adv-icon"><span>02</span></div>
+        <div><h3 data-i18n="a2_title">Zweisprachiges Personal</h3>
+        <p data-i18n="a2_text">Kandidaten aus dem grenznahen Arbeitsmarkt Deutsch/Französisch — ein Pool, den nationale Agenturen kaum erreichen.</p></div>
+      </div>
+      <div class="adv-item">
+        <div class="adv-icon"><span>03</span></div>
+        <div><h3 data-i18n="a3_title">Rechtlich abgesichert</h3>
+        <p data-i18n="a3_text">Entsendung gemäß EU-Recht, Mindestlohn und Versicherung inklusive — kein administratives Risiko für Sie.</p></div>
+      </div>
+      <div class="adv-item">
+        <div class="adv-icon"><span>04</span></div>
+        <div><h3 data-i18n="a4_title">48-Stunden-Reaktionszeit</h3>
+        <p data-i18n="a4_text">Vorab geprüfter Kandidatenpool, kurzfristig mobilisierbar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projekt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow" data-i18n="proj_eyebrow">Bahnprojekt Karlsruhe–Basel</div>
+      <h2 data-i18n="proj_title">Ein Korridor, mehrere aktive Bauabschnitte</h2>
+      <p data-i18n="proj_sub">Der Ausbau der Rheintalbahn (DB InfraGO AG) verläuft über rund 200&nbsp;km und bleibt bis 2041 aktiv — mit mehreren parallel laufenden Baulosen (Planfeststellungsabschnitte, PfA).</p>
+    </div>
+    <table class="corridor-table">
+      <thead>
+        <tr>
+          <th data-i18n="th_section">Abschnitt</th>
+          <th data-i18n="th_zone">Zone</th>
+          <th data-i18n="th_status">Stand</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="pfa-code">PfA 1.1 / 1.2</span></td><td>Karlsruhe – Rastatt</td><td data-i18n="r1">Tunnel- und Infrastrukturarbeiten</td></tr>
+        <tr><td><span class="pfa-code">PfA 7.1</span></td><td>Appenweier – Hohberg</td><td data-i18n="r2">Planungsphase</td></tr>
+        <tr><td><span class="pfa-code">PfA 8</span></td><td>Kenzingen – Müllheim</td><td data-i18n="r3">Bauliche Umsetzung, mehrere Brückenbauwerke</td></tr>
+        <tr><td><span class="pfa-code">PfA 9.0 / 9.2</span></td><td>Müllheim – Weil am Rhein</td><td data-i18n="r4">Streckenausbau</td></tr>
+        <tr><td><span class="pfa-code">PfA 9.3</span></td><td>Basel</td><td data-i18n="r5">Nachtarbeiten, Anwohnerabstimmung</td></tr>
+      </tbody>
+    </table>
+    <div class="hq-note" data-i18n="hq_note">RhinForce ist von Hégenheim (68220) aus in wenigen Minuten an jedem dieser Abschnitte — für kurzfristige Einsätze und persönliche Betreuung vor Ort.</div>
+  </div>
+</section>
+
+<section id="kontakt" class="contact-section">
+  <div class="wrap contact-grid">
+    <div class="contact-block">
+      <h2 data-i18n="contact_title">Sprechen wir über Ihren Personalbedarf</h2>
+      <p data-i18n="contact_text">Ob ein einzelner Sicherheitsposten oder ein ganzes Team für mehrere Wochen — wir melden uns innerhalb von 48 Stunden mit einem konkreten Vorschlag.</p>
+      <div class="contact-facts">
+        <div class="fact"><span class="k" data-i18n="f_address">Adresse</span><span>6 Rue du Sundgau, 68220 Hégenheim, France</span></div>
+        <div class="fact"><span class="k" data-i18n="f_phone">Telefon</span><span>+33 9 56 08 35 72</span></div>
+        <div class="fact"><span class="k" data-i18n="f_mail">E-Mail</span><span>kontakt@rhinforce.fr</span></div>
+        <div class="fact"><span class="k" data-i18n="f_zone">Einsatzgebiet</span><span data-i18n="f_zone_val">Saint-Louis · Mulhouse · Freiburg · Basel · Karlsruhe</span></div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3 data-i18n="cc_title">Anfrage senden</h3>
+      <p data-i18n="cc_text">Kurze Nachricht mit Standort, Profil und Zeitraum genügt — den Rest klären wir am Telefon.</p>
+      <a href="mailto:kontakt@rhinforce.fr" class="btn btn-primary" data-i18n="cc_cta">E-Mail schreiben</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px;">
+    <div class="logo" style="color:#7C8892;"><span class="dot"></span> RhinForce SASU</div>
+    <div data-i18n="footer_note">Hégenheim, Frankreich · Personalgestellung für Infrastrukturprojekte</div>
+  </div>
+</footer>
+
+<script>
+const i18n = {
+  de: {
+    nav_services:"Leistungen", nav_advantages:"Vorteile", nav_project:"Bahnprojekt", nav_contact:"Kontakt",
+    hero_eyebrow:"Personalgestellung im Dreiländereck",
+    hero_title:'Vor Ort. Zweisprachig. <em>Einsatzbereit in 48&nbsp;Stunden.</em>',
+    hero_lead:"RhinForce stellt Bau- und Infrastrukturunternehmen entlang der Rheintalbahn qualifiziertes, zweisprachiges Personal zur Verfügung — von der Baustellenbewachung bis zur Verwaltungsunterstützung.",
+    hero_cta_primary:"Personal anfragen", hero_cta_secondary:"Leistungen ansehen",
+    corridor_left:"Bahnprojekt Karlsruhe–Basel · DB InfraGO AG", corridor_right:"≈200 km · aktiv bis 2041",
+    stat1:"km Streckenausbau", stat2:"Projektlaufzeit bis", stat3:"Reaktionszeit",
+    serv_eyebrow:"Leistungen", serv_title:"Fünf Profile, ein Ansprechpartner",
+    serv_sub:"Wir übernehmen Rekrutierung, Prüfung und administrative Verwaltung — Sie erhalten einsatzbereites Personal für Ihre Baustelle.",
+    s1_title:"Sicherheitsdienst", s1_text:"Baustellenbewachung rund um die Uhr, auch Nacht- und Wochenendschichten.",
+    s2_title:"Reinigung", s2_text:"Baustellenbüros, Mannschaftsunterkünfte und Arbeitsbereiche.",
+    s3_title:"Verwaltungskräfte", s3_text:"Zweisprachige Unterstützung (DE/FR) für Ihre Bauleitungsteams.",
+    s4_title:"Fahrer", s4_text:"Für Baustellen- und Materiallogistik, Führerschein B, C oder CE.",
+    s5_title:"Hilfsarbeiter", s5_text:"Unterstützende Tätigkeiten auf dem Bauhof und der Baustelle.",
+    adv_eyebrow:"Vorteile", adv_title:"Warum RhinForce", adv_sub:"Wir kennen beide Seiten der Grenze — sprachlich, rechtlich und geografisch.",
+    a1_title:"10 Minuten von der Grenze", a1_text:"Sitz im Dreiländereck — nah an Ihren Baustellen, keine Entfernung als Ausrede.",
+    a2_title:"Zweisprachiges Personal", a2_text:"Kandidaten aus dem grenznahen Arbeitsmarkt Deutsch/Französisch — ein Pool, den nationale Agenturen kaum erreichen.",
+    a3_title:"Rechtlich abgesichert", a3_text:"Entsendung gemäß EU-Recht, Mindestlohn und Versicherung inklusive — kein administratives Risiko für Sie.",
+    a4_title:"48-Stunden-Reaktionszeit", a4_text:"Vorab geprüfter Kandidatenpool, kurzfristig mobilisierbar.",
+    proj_eyebrow:"Bahnprojekt Karlsruhe–Basel", proj_title:"Ein Korridor, mehrere aktive Bauabschnitte",
+    proj_sub:"Der Ausbau der Rheintalbahn (DB InfraGO AG) verläuft über rund 200 km und bleibt bis 2041 aktiv — mit mehreren parallel laufenden Baulosen (Planfeststellungsabschnitte, PfA).",
+    th_section:"Abschnitt", th_zone:"Zone", th_status:"Stand",
+    r1:"Tunnel- und Infrastrukturarbeiten", r2:"Planungsphase", r3:"Bauliche Umsetzung, mehrere Brückenbauwerke",
+    r4:"Streckenausbau", r5:"Nachtarbeiten, Anwohnerabstimmung",
+    hq_note:"RhinForce ist von Hégenheim (68220) aus in wenigen Minuten an jedem dieser Abschnitte — für kurzfristige Einsätze und persönliche Betreuung vor Ort.",
+    contact_title:"Sprechen wir über Ihren Personalbedarf",
+    contact_text:"Ob ein einzelner Sicherheitsposten oder ein ganzes Team für mehrere Wochen — wir melden uns innerhalb von 48 Stunden mit einem konkreten Vorschlag.",
+    f_address:"Adresse", f_phone:"Telefon", f_mail:"E-Mail", f_zone:"Einsatzgebiet",
+    f_zone_val:"Saint-Louis · Mulhouse · Freiburg · Basel · Karlsruhe",
+    cc_title:"Anfrage senden", cc_text:"Kurze Nachricht mit Standort, Profil und Zeitraum genügt — den Rest klären wir am Telefon.",
+    cc_cta:"E-Mail schreiben",
+    footer_note:"Hégenheim, Frankreich · Personalgestellung für Infrastrukturprojekte"
+  },
+  fr: {
+    nav_services:"Services", nav_advantages:"Atouts", nav_project:"Le chantier", nav_contact:"Contact",
+    hero_eyebrow:"Mise à disposition de personnel — triangle franco-germano-suisse",
+    hero_title:'Sur place. Bilingue. <em>Mobilisable en 48&nbsp;heures.</em>',
+    hero_lead:"RhinForce met à disposition des entreprises de construction et d'infrastructure le long de la Rheintalbahn du personnel qualifié et bilingue — de la surveillance de chantier au support administratif.",
+    hero_cta_primary:"Demander du personnel", hero_cta_secondary:"Voir les services",
+    corridor_left:"Bahnprojekt Karlsruhe–Basel · DB InfraGO AG", corridor_right:"≈200 km · actif jusqu'en 2041",
+    stat1:"km de ligne en extension", stat2:"Projet actif jusqu'en", stat3:"Délai de réaction",
+    serv_eyebrow:"Services", serv_title:"Cinq profils, un seul interlocuteur",
+    serv_sub:"Nous prenons en charge le recrutement, la vérification et la gestion administrative — vous recevez du personnel prêt à l'emploi pour votre chantier.",
+    s1_title:"Sécurité", s1_text:"Surveillance de chantier 24h/24, y compris nuits et week-ends.",
+    s2_title:"Nettoyage", s2_text:"Bureaux de chantier, bases-vie et zones de travaux.",
+    s3_title:"Support administratif", s3_text:"Assistance bilingue (DE/FR) pour vos équipes de direction de chantier.",
+    s4_title:"Chauffeurs", s4_text:"Pour la logistique de chantier et de matériel, permis B, C ou CE.",
+    s5_title:"Manœuvres", s5_text:"Tâches de support sur le chantier et la base logistique.",
+    adv_eyebrow:"Atouts", adv_title:"Pourquoi RhinForce", adv_sub:"Nous connaissons les deux côtés de la frontière — sur le plan linguistique, juridique et géographique.",
+    a1_title:"À 10 minutes de la frontière", a1_text:"Siège au cœur du triangle franco-germano-suisse — proche de vos chantiers, sans excuse de distance.",
+    a2_title:"Personnel bilingue", a2_text:"Candidats issus du bassin d'emploi transfrontalier franco-allemand — un vivier que les grandes agences nationales atteignent difficilement.",
+    a3_title:"Cadre légal sécurisé", a3_text:"Détachement conforme au droit européen, Mindestlohn et assurance inclus — aucun risque administratif pour vous.",
+    a4_title:"Réactivité 48 heures", a4_text:"Pool de candidats préqualifiés, mobilisables à court terme.",
+    proj_eyebrow:"Bahnprojekt Karlsruhe–Basel", proj_title:"Un corridor, plusieurs sections en chantier",
+    proj_sub:"L'extension de la Rheintalbahn (DB InfraGO AG) s'étend sur environ 200 km et reste active jusqu'en 2041 — avec plusieurs sections (Planfeststellungsabschnitte, PfA) menées en parallèle.",
+    th_section:"Section", th_zone:"Zone", th_status:"État",
+    r1:"Travaux de tunnel et d'infrastructure", r2:"Phase d'études", r3:"Travaux en cours, plusieurs ouvrages d'art",
+    r4:"Extension de la ligne", r5:"Travaux nocturnes, concertation riverains",
+    hq_note:"Depuis Hégenheim (68220), RhinForce accède à chacune de ces sections en quelques minutes — pour des missions rapides et un suivi de proximité.",
+    contact_title:"Parlons de vos besoins en personnel",
+    contact_text:"Qu'il s'agisse d'un seul poste de sécurité ou d'une équipe complète sur plusieurs semaines — nous revenons vers vous sous 48 heures avec une proposition concrète.",
+    f_address:"Adresse", f_phone:"Téléphone", f_mail:"E-mail", f_zone:"Zone d'intervention",
+    f_zone_val:"Saint-Louis · Mulhouse · Fribourg · Bâle · Karlsruhe",
+    cc_title:"Envoyer une demande", cc_text:"Un court message avec le lieu, le profil recherché et la période suffit — nous réglons le reste par téléphone.",
+    cc_cta:"Écrire un e-mail",
+    footer_note:"Hégenheim, France · Mise à disposition de personnel pour projets d'infrastructure"
+  },
+  en: {
+    nav_services:"Services", nav_advantages:"Why Us", nav_project:"The Project", nav_contact:"Contact",
+    hero_eyebrow:"Workforce staffing in the tri-border region",
+    hero_title:'On site. Bilingual. <em>Ready within 48&nbsp;hours.</em>',
+    hero_lead:"RhinForce supplies construction and infrastructure companies along the Rhine Valley Railway with qualified, bilingual staff — from site security to administrative support.",
+    hero_cta_primary:"Request staff", hero_cta_secondary:"View services",
+    corridor_left:"Karlsruhe–Basel railway project · DB InfraGO AG", corridor_right:"≈200 km · active until 2041",
+    stat1:"km of new track", stat2:"Project active until", stat3:"Response time",
+    serv_eyebrow:"Services", serv_title:"Five profiles, one point of contact",
+    serv_sub:"We handle recruitment, vetting and administration — you get staff ready to work on your site.",
+    s1_title:"Site security", s1_text:"Round-the-clock site surveillance, including night and weekend shifts.",
+    s2_title:"Cleaning", s2_text:"Site offices, worker accommodation and work areas.",
+    s3_title:"Administrative support", s3_text:"Bilingual (DE/FR) support for your site management teams.",
+    s4_title:"Drivers", s4_text:"For site and material logistics, licence category B, C or CE.",
+    s5_title:"General labourers", s5_text:"Supporting tasks on the site and the works yard.",
+    adv_eyebrow:"Why Us", adv_title:"Why RhinForce", adv_sub:"We know both sides of the border — linguistically, legally and geographically.",
+    a1_title:"10 minutes from the border", a1_text:"Based right in the tri-border area — close to your sites, with no distance excuses.",
+    a2_title:"Bilingual workforce", a2_text:"Candidates from the cross-border French-German labour market — a pool national agencies struggle to reach.",
+    a3_title:"Legally secure", a3_text:"Posting compliant with EU law, minimum wage and insurance included — no administrative risk for you.",
+    a4_title:"48-hour response", a4_text:"Pre-vetted candidate pool, mobilised on short notice.",
+    proj_eyebrow:"Karlsruhe–Basel railway project", proj_title:"One corridor, several active construction sections",
+    proj_sub:"The expansion of the Rhine Valley Railway (DB InfraGO AG) runs about 200 km and stays active until 2041 — with several sections (Planfeststellungsabschnitte, PfA) running in parallel.",
+    th_section:"Section", th_zone:"Zone", th_status:"Status",
+    r1:"Tunnel and infrastructure works", r2:"Planning phase", r3:"Construction under way, several bridge structures",
+    r4:"Track expansion", r5:"Night works, resident consultation",
+    hq_note:"From Hégenheim (68220), RhinForce reaches every one of these sections within minutes — for short-notice deployments and hands-on support.",
+    contact_title:"Let's talk about your staffing needs",
+    contact_text:"Whether it's a single security post or a full team for several weeks — we'll come back to you within 48 hours with a concrete proposal.",
+    f_address:"Address", f_phone:"Phone", f_mail:"Email", f_zone:"Coverage area",
+    f_zone_val:"Saint-Louis · Mulhouse · Freiburg · Basel · Karlsruhe",
+    cc_title:"Send a request", cc_text:"A short message with location, profile and timeframe is enough — we'll sort the rest by phone.",
+    cc_cta:"Write an email",
+    footer_note:"Hégenheim, France · Staffing for infrastructure projects"
+  }
+};
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(i18n[lang][key] !== undefined){
+      el.innerHTML = i18n[lang][key];
+    }
+  });
+  document.querySelectorAll('.langswitch button').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-lang')===lang);
+  });
+}
+document.querySelectorAll('.langswitch button').forEach(b=>{
+  b.addEventListener('click', ()=> setLang(b.getAttribute('data-lang')));
+});
+setLang('de');
+</script>
+
+</body>
+</html>
