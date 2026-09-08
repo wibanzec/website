@@ -274,6 +274,12 @@
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
   }
   footer .logo{font-size:16px;}
+.contact-form{background:var(--white);padding:28px;max-width:680px;margin-top:32px;display:grid;gap:16px}
+.contact-form h3{font-family:var(--display);font-size:26px}
+.contact-form label{display:block;font-weight:500}
+.contact-form input,.contact-form select,.contact-form textarea{display:block;width:100%;min-width:0;margin-top:6px;padding:12px;border:1px solid var(--steel);border-radius:3px;font:inherit;background:white;color:var(--ink)}
+.contact-form :is(input,select,textarea):focus-visible{outline:3px solid var(--rail-yellow);outline-offset:2px}
+.contact-form .form-note{font-size:13px;color:var(--steel)}
 </style>
 </head>
 <body>
@@ -454,10 +460,22 @@
       <p data-i18n="contact_text">Ob ein einzelner Sicherheitsposten oder ein ganzes Team für mehrere Wochen — wir melden uns innerhalb von 48 Stunden mit einem konkreten Vorschlag.</p>
       <div class="contact-facts">
         <div class="fact"><span class="k" data-i18n="f_address">Adresse</span><span>6 Rue du Sundgau, 68220 Hégenheim, France</span></div>
-        <div class="fact"><span class="k" data-i18n="f_phone">Telefon</span><span>+33 9 56 08 35 72</span></div>
+        <div class="fact"><span class="k" data-i18n="f_phone">Telefon</span><a href="tel:+33956083572">+33 9 56 08 35 72</a></div>
         <div class="fact"><span class="k" data-i18n="f_zone">Einsatzgebiet</span><span data-i18n="f_zone_val">Saint-Louis · Mulhouse · Freiburg · Basel · Karlsruhe</span></div>
       </div>
     </div>
+    <form class="contact-form" action="https://formsubmit.co/shop.caremax@gmail.com" method="POST">
+<h3 data-i18n="form_0">Personal anfragen</h3><p data-i18n="form_1">Pflichtfelder sind mit * markiert.</p>
+<input type="hidden" name="_subject" value="RhinForce — New staffing enquiry">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label><span data-i18n="form_2">Name</span> *<input type="text" name="name" required maxlength="200"></label><label><span data-i18n="form_3">Unternehmen</span> *<input type="text" name="company" required maxlength="200"></label><label><span data-i18n="form_4">E-Mail</span> *<input type="email" name="email" required maxlength="200"></label><label><span data-i18n="form_5">Telefon (optional)</span><input type="tel" name="phone"  maxlength="200"></label><label><span data-i18n="form_6">Standort der Baustelle</span> *<input type="text" name="worksite" required maxlength="200"></label>
+<label><span data-i18n="form_7">Benötigtes Personal</span> *<select name="staff" required><option value="" data-i18n="form_8">Bitte auswählen</option><option value="Site security" data-i18n="form_9">Sicherheitsdienst</option><option value="Cleaning" data-i18n="form_10">Reinigung</option><option value="Administrative support" data-i18n="form_11">Verwaltungskräfte</option><option value="Drivers" data-i18n="form_12">Fahrer</option><option value="General labourers" data-i18n="form_13">Hilfsarbeiter</option></select></label>
+<label><span data-i18n="form_14">Startdatum</span> *<input type="date" name="start_date" required maxlength="200"></label><label><span data-i18n="form_15">Dauer / Zeitraum</span> *<input type="text" name="duration" required maxlength="200"></label>
+<label><span data-i18n="form_16">Nachricht (optional)</span><textarea name="message" rows="4" maxlength="4000"></textarea></label>
+<p class="form-note" data-i18n="form_18">Ihre Angaben werden über FormSubmit an RhinForce übermittelt, um Ihre Anfrage zu bearbeiten. Bitte senden Sie keine vertraulichen Dokumente.</p>
+<button type="submit" class="btn btn-primary" data-i18n="form_17">Anfrage senden</button>
+</form>
   </div>
 </section>
 
@@ -471,6 +489,25 @@
 <script>
 const i18n = {
   de: {
+    form_0:"Personal anfragen",
+    form_1:"Pflichtfelder sind mit * markiert.",
+    form_2:"Name",
+    form_3:"Unternehmen",
+    form_4:"E-Mail",
+    form_5:"Telefon (optional)",
+    form_6:"Standort der Baustelle",
+    form_7:"Benötigtes Personal",
+    form_8:"Bitte auswählen",
+    form_9:"Sicherheitsdienst",
+    form_10:"Reinigung",
+    form_11:"Verwaltungskräfte",
+    form_12:"Fahrer",
+    form_13:"Hilfsarbeiter",
+    form_14:"Startdatum",
+    form_15:"Dauer / Zeitraum",
+    form_16:"Nachricht (optional)",
+    form_17:"Anfrage senden",
+    form_18:"Ihre Angaben werden über FormSubmit an RhinForce übermittelt, um Ihre Anfrage zu bearbeiten. Bitte senden Sie keine vertraulichen Dokumente.",
     nav_services:"Leistungen", nav_advantages:"Vorteile", nav_project:"Bahnprojekt", nav_contact:"Kontakt",
     hero_eyebrow:"Personalgestellung im Dreiländereck",
     hero_title:'Vor Ort. Zweisprachig. <em>Einsatzbereit in 48&nbsp;Stunden.</em>',
@@ -503,6 +540,25 @@ const i18n = {
     footer_note:"Hégenheim, Frankreich · Personalgestellung für Infrastrukturprojekte"
   },
   fr: {
+    form_0:"Demander du personnel",
+    form_1:"Les champs marqués * sont obligatoires.",
+    form_2:"Nom",
+    form_3:"Entreprise",
+    form_4:"E-mail",
+    form_5:"Téléphone (facultatif)",
+    form_6:"Lieu du chantier",
+    form_7:"Personnel recherché",
+    form_8:"Veuillez choisir",
+    form_9:"Sécurité",
+    form_10:"Nettoyage",
+    form_11:"Support administratif",
+    form_12:"Chauffeurs",
+    form_13:"Manœuvres",
+    form_14:"Date de début",
+    form_15:"Durée / période",
+    form_16:"Message (facultatif)",
+    form_17:"Envoyer la demande",
+    form_18:"Vos informations sont transmises à RhinForce via FormSubmit pour traiter votre demande. Merci de ne pas envoyer de documents confidentiels.",
     nav_services:"Services", nav_advantages:"Atouts", nav_project:"Le chantier", nav_contact:"Contact",
     hero_eyebrow:"Mise à disposition de personnel — triangle franco-germano-suisse",
     hero_title:'Sur place. Bilingue. <em>Mobilisable en 48&nbsp;heures.</em>',
@@ -535,6 +591,25 @@ const i18n = {
     footer_note:"Hégenheim, France · Mise à disposition de personnel pour projets d'infrastructure"
   },
   en: {
+    form_0:"Request staff",
+    form_1:"Fields marked * are required.",
+    form_2:"Name",
+    form_3:"Company",
+    form_4:"Email",
+    form_5:"Phone (optional)",
+    form_6:"Worksite location",
+    form_7:"Staff needed",
+    form_8:"Please select",
+    form_9:"Site security",
+    form_10:"Cleaning",
+    form_11:"Administrative support",
+    form_12:"Drivers",
+    form_13:"General labourers",
+    form_14:"Start date",
+    form_15:"Duration / timeframe",
+    form_16:"Message (optional)",
+    form_17:"Send request",
+    form_18:"Your details are sent to RhinForce through FormSubmit to handle your enquiry. Please do not send confidential documents.",
     nav_services:"Services", nav_advantages:"Why Us", nav_project:"The Project", nav_contact:"Contact",
     hero_eyebrow:"Workforce staffing in the tri-border region",
     hero_title:'On site. Bilingual. <em>Ready within 48&nbsp;hours.</em>',
@@ -588,4 +663,5 @@ setLang('de');
 
 </body>
 </html>
+
 
