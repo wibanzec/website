@@ -252,7 +252,7 @@
 
   /* ---------- CONTACT ---------- */
   .contact-section{background:var(--concrete-dim);}
-  .contact-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;}
+  .contact-grid{display:grid;grid-template-columns:1fr;}
   .contact-block h2{font-family:var(--display);font-size:clamp(26px,3vw,36px);font-weight:600;margin-bottom:18px;}
   .contact-block p{color:var(--steel);font-size:16px;max-width:480px;margin-bottom:28px;}
   .contact-facts{display:flex;flex-direction:column;gap:16px;}
@@ -455,14 +455,8 @@
       <div class="contact-facts">
         <div class="fact"><span class="k" data-i18n="f_address">Adresse</span><span>6 Rue du Sundgau, 68220 Hégenheim, France</span></div>
         <div class="fact"><span class="k" data-i18n="f_phone">Telefon</span><span>+33 9 56 08 35 72</span></div>
-        <div class="fact"><span class="k" data-i18n="f_mail">E-Mail</span><span>kontakt@rhinforce.fr</span></div>
         <div class="fact"><span class="k" data-i18n="f_zone">Einsatzgebiet</span><span data-i18n="f_zone_val">Saint-Louis · Mulhouse · Freiburg · Basel · Karlsruhe</span></div>
       </div>
-    </div>
-    <div class="contact-card">
-      <h3 data-i18n="cc_title">Anfrage senden</h3>
-      <p data-i18n="cc_text">Kurze Nachricht mit Standort, Profil und Zeitraum genügt — den Rest klären wir am Telefon.</p>
-      <a href="mailto:kontakt@rhinforce.fr" class="btn btn-primary" data-i18n="cc_cta">E-Mail schreiben</a>
     </div>
   </div>
 </section>
@@ -504,10 +498,8 @@ const i18n = {
     hq_note:"RhinForce ist von Hégenheim (68220) aus in wenigen Minuten an jedem dieser Abschnitte — für kurzfristige Einsätze und persönliche Betreuung vor Ort.",
     contact_title:"Sprechen wir über Ihren Personalbedarf",
     contact_text:"Ob ein einzelner Sicherheitsposten oder ein ganzes Team für mehrere Wochen — wir melden uns innerhalb von 48 Stunden mit einem konkreten Vorschlag.",
-    f_address:"Adresse", f_phone:"Telefon", f_mail:"E-Mail", f_zone:"Einsatzgebiet",
+    f_address:"Adresse", f_phone:"Telefon", f_zone:"Einsatzgebiet",
     f_zone_val:"Saint-Louis · Mulhouse · Freiburg · Basel · Karlsruhe",
-    cc_title:"Anfrage senden", cc_text:"Kurze Nachricht mit Standort, Profil und Zeitraum genügt — den Rest klären wir am Telefon.",
-    cc_cta:"E-Mail schreiben",
     footer_note:"Hégenheim, Frankreich · Personalgestellung für Infrastrukturprojekte"
   },
   fr: {
@@ -538,10 +530,8 @@ const i18n = {
     hq_note:"Depuis Hégenheim (68220), RhinForce accède à chacune de ces sections en quelques minutes — pour des missions rapides et un suivi de proximité.",
     contact_title:"Parlons de vos besoins en personnel",
     contact_text:"Qu'il s'agisse d'un seul poste de sécurité ou d'une équipe complète sur plusieurs semaines — nous revenons vers vous sous 48 heures avec une proposition concrète.",
-    f_address:"Adresse", f_phone:"Téléphone", f_mail:"E-mail", f_zone:"Zone d'intervention",
+    f_address:"Adresse", f_phone:"Téléphone", f_zone:"Zone d'intervention",
     f_zone_val:"Saint-Louis · Mulhouse · Fribourg · Bâle · Karlsruhe",
-    cc_title:"Envoyer une demande", cc_text:"Un court message avec le lieu, le profil recherché et la période suffit — nous réglons le reste par téléphone.",
-    cc_cta:"Écrire un e-mail",
     footer_note:"Hégenheim, France · Mise à disposition de personnel pour projets d'infrastructure"
   },
   en: {
@@ -572,10 +562,8 @@ const i18n = {
     hq_note:"From Hégenheim (68220), RhinForce reaches every one of these sections within minutes — for short-notice deployments and hands-on support.",
     contact_title:"Let's talk about your staffing needs",
     contact_text:"Whether it's a single security post or a full team for several weeks — we'll come back to you within 48 hours with a concrete proposal.",
-    f_address:"Address", f_phone:"Phone", f_mail:"Email", f_zone:"Coverage area",
+    f_address:"Address", f_phone:"Phone", f_zone:"Coverage area",
     f_zone_val:"Saint-Louis · Mulhouse · Freiburg · Basel · Karlsruhe",
-    cc_title:"Send a request", cc_text:"A short message with location, profile and timeframe is enough — we'll sort the rest by phone.",
-    cc_cta:"Write an email",
     footer_note:"Hégenheim, France · Staffing for infrastructure projects"
   }
 };
@@ -600,3 +588,4 @@ setLang('de');
 
 </body>
 </html>
+
